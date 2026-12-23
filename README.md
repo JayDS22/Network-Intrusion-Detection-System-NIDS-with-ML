@@ -26,27 +26,36 @@ Network Intrusion Detection System powered by Machine Learning for real-time thr
 
 ```mermaid
 flowchart TD
-    classDef ingest fill:#1d2a3a,stroke:#58a6ff,stroke-width:2px,color:#e6edf3
-    classDef compute fill:#1f2a23,stroke:#3fb950,stroke-width:2px,color:#e6edf3
-    classDef output fill:#2a2520,stroke:#c9a227,stroke-width:2px,color:#e6edf3
-    classDef ops fill:#1a1a2e,stroke:#e94560,stroke-width:2px,color:#e6edf3
+    src["Network Traffic Source"]
 
-    S[Network Traffic<br/>Scapy capture · 40+ features]:::ingest
-    F[Feature Engineering<br/>Sliding 5/30/60s · PCA 95% var]:::compute
-    M[ML Ensemble<br/>Isolation Forest · RF · LSTM<br/>+ voting logic]:::compute
-    D[Detection Layer<br/>Rule-based · Threat intel · Alerts]:::compute
-    DASH[Real-time Dashboard<br/>Traffic · heatmaps · geo · timeline]:::output
-    OPS[MLOps<br/>Drift KL · auto-retrain · PG alert log]:::ops
+    src --> col["Data Collection Layer<br/>Scapy Capture -> Packet Processor -> Feature Extraction<br/>(40+ features extracted)"]
 
-    S --> F --> M --> D --> DASH
-    DASH --> OPS
-    OPS -.->|retrain| M
+    col --> feat["Feature Engineering Pipeline<br/>Sliding Windows (5s / 30s / 60s)<br/>Statistical Aggregation + Scaling<br/>PCA Reduction (95% variance)"]
 
-    click F href "feature_engineering" "Feature pipeline"
-    click M href "models" "ML detection engine"
-    click D href "alerts" "Alert routing"
-    click DASH href "dashboard" "Dashboard"
-    click S href "data_collection" "Packet capture"
+    feat --> ml
+
+    subgraph ml ["ML Detection Engine"]
+        direction LR
+        m1["Isolation Forest<br/>(Anomaly)"]
+        m2["Random Forest<br/>(Classification)"]
+        m3["LSTM<br/>(Sequence Modeling)"]
+        vote["Ensemble Voting Logic"]
+        m1 --> vote
+        m2 --> vote
+        m3 --> vote
+    end
+
+    ml --> rule["Rule-based Detection<br/>Port Scanning, DDoS<br/>SQL Injection, Brute Force"]
+    ml --> ti["Threat Intelligence<br/>IP Reputation, Signatures, IOCs"]
+    ml --> alert["Alert and Response<br/>Severity Routing, Multi-Channel"]
+
+    rule --> dash
+    ti --> dash
+    alert --> dash
+
+    dash["Real-time Dashboard<br/>Live traffic visualization · Threat severity heatmaps<br/>Geographic IP mapping · Alert timeline + top talkers<br/>Protocol distribution charts · Performance metrics (refresh: 2s)"]
+
+    dash --> ops["MLOps and Persistence<br/>Drift Detection (KL Divergence)<br/>Automated Retraining and Versioning<br/>PostgreSQL Alert Log and Evidence"]
 ```
 
 ## Performance Metrics
