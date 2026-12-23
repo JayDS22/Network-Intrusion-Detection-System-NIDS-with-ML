@@ -10,7 +10,7 @@ Network Intrusion Detection System powered by Machine Learning for real-time thr
 > dashboard at <http://localhost:8501> driven by a built-in synthetic traffic
 > generator (no root, no live capture required).
 
-## 🎯 Key Features
+## Key Features
 
 - **Real-time Packet Capture**: Live network traffic analysis using Scapy
 - **ML-Powered Detection**: Ensemble model (Isolation Forest + Random Forest + LSTM)
@@ -22,7 +22,7 @@ Network Intrusion Detection System powered by Machine Learning for real-time thr
 - **Automated Alerting**: Multi-channel notifications (Email, Slack, Webhook)
 - **Docker-Ready**: Full containerization for easy deployment
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```mermaid
 flowchart TD
@@ -58,7 +58,7 @@ flowchart TD
     dash --> ops["MLOps and Persistence<br/>Drift Detection (KL Divergence)<br/>Automated Retraining and Versioning<br/>PostgreSQL Alert Log and Evidence"]
 ```
 
-## 📊 Performance Metrics
+## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
@@ -69,7 +69,7 @@ flowchart TD
 | AUC Score | 0.91 |
 | Dashboard Response | <200ms |
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -97,7 +97,7 @@ python scripts/download_models.py
 
 ### Running the System
 
-#### ⚡ One-shot Demo (recommended)
+#### One-shot Demo (recommended)
 
 The repository ships with a synthetic traffic generator so you can run the
 full stack (ML ensemble, rule engine, dashboard) without root or live
@@ -133,7 +133,7 @@ docker-compose -f deployment/docker-compose.yml logs -f
 # Dashboard at http://localhost:8501
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 network-ids/
@@ -179,7 +179,7 @@ network-ids/
 └── README.md                       # This file
 ```
 
-## 🔧 Configuration
+## Configuration
 
 Edit `config.yaml` to customize:
 
@@ -202,7 +202,7 @@ performance:
   buffer_size: 10000
 ```
 
-## 🎯 Detected Attack Types
+## Detected Attack Types
 
 1. **DDoS Attacks** (SYN flood, UDP flood, HTTP flood)
 2. **Port Scanning** (TCP connect, SYN scan, FIN scan)
@@ -220,7 +220,7 @@ performance:
 14. **Credential Stuffing**
 15. **API Abuse**
 
-## 📈 Model Training
+## Model Training
 
 Train on custom datasets:
 
@@ -235,7 +235,7 @@ python scripts/train_model.py --dataset data/processed/train.csv --epochs 50
 python scripts/evaluate.py --model models/saved/ensemble_v1.pkl --testset data/processed/test.csv
 ```
 
-## 🧪 Testing
+## Testing
 
 ```bash
 # Run unit tests
@@ -248,7 +248,7 @@ pytest tests/integration_tests.py -v
 python tests/performance_tests.py --packets 1000000
 ```
 
-## 🔐 Security Considerations
+## Security Considerations
 
 - Run packet capture with minimal privileges (use capabilities instead of root)
 - Encrypt alert communications (TLS/SSL)
@@ -256,26 +256,26 @@ python tests/performance_tests.py --packets 1000000
 - Implement rate limiting on APIs
 - Regular security audits and updates
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
-## 📝 License
+## License
 
 This project is licensed under the MIT License - see [LICENSE](LICENSE) file.
 
-## 📚 References
+## References
 
 - NSL-KDD Dataset: https://www.unb.ca/cic/datasets/nsl.html
 - CICIDS2017 Dataset: https://www.unb.ca/cic/datasets/ids-2017.html
 - Scapy Documentation: https://scapy.net/
 - Scikit-learn: https://scikit-learn.org/
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Canadian Institute for Cybersecurity for datasets
 - Open source community for tools and libraries
 
 ---
 
-**⚠️ Disclaimer**: This tool is for authorized security testing only. Unauthorized network monitoring may be illegal in your jurisdiction.
+** Disclaimer**: This tool is for authorized security testing only. Unauthorized network monitoring may be illegal in your jurisdiction.
